@@ -87,6 +87,15 @@ export default function TechniquesSection() {
           );
         })}
       </div>
+      <div className="mt-8">
+        <a
+          href="/device-identity"
+          className="button-secondary !text-xs !py-2"
+          data-umami-event="techniques-device-identity-click"
+        >
+          How device identity works &rarr;
+        </a>
+      </div>
     </SectionFrame>
   );
 }

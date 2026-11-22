@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     absolute: 'Meta Muse Detection: Identify Muse Agent Traffic',
   },
   description:
-    'Meta Muse runs a real Chrome browser from a cloud VM and often presents as ordinary desktop Chrome. Here are the signals that reveal Muse traffic and how to respond.',
+    'Meta Muse runs a real Chrome browser from a cloud VM and often looks like desktop Chrome. Here are the signals that reveal Muse traffic and how to respond.',
   keywords: [
     'Meta Muse detection',
     'detect Meta Muse',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Meta Muse Detection: Identify Muse Agent Traffic',
     description:
-      'Meta Muse runs a real Chrome browser from a cloud VM and often presents as ordinary desktop Chrome. Here are the signals that reveal Muse traffic and how to respond.',
+      'Meta Muse runs a real Chrome browser from a cloud VM and often looks like desktop Chrome. Here are the signals that reveal Muse traffic and how to respond.',
     url: canonicalUrl,
     type: 'article',
   },
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Meta Muse Detection: Identify Muse Agent Traffic',
     description:
-      'Meta Muse runs a real Chrome browser from a cloud VM and often presents as ordinary desktop Chrome. Here are the signals that reveal Muse traffic and how to respond.',
+      'Meta Muse runs a real Chrome browser from a cloud VM and often looks like desktop Chrome. Here are the signals that reveal Muse traffic and how to respond.',
   },
 };
 

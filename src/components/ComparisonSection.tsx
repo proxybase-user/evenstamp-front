@@ -102,13 +102,20 @@ export default function ComparisonSection() {
           <p className="font-mono text-[11px] text-ink-muted">
             Comparison reflects public pricing and documented capabilities as of Q4 2026.
           </p>
-          <div className="pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="/pricing"
               className="button-primary !text-xs !py-2 !px-4 inline-flex items-center gap-1.5"
               data-umami-event="comparison-view-pricing-click"
             >
               See all plans &amp; pricing &rarr;
+            </a>
+            <a
+              href="/alternatives/fingerprintjs"
+              className="font-mono text-[11px] text-ink-muted underline decoration-hairline underline-offset-2 transition hover:text-ink"
+              data-umami-event="comparison-fingerprintjs-click"
+            >
+              Compare with FingerprintJS
             </a>
           </div>
         </div>
