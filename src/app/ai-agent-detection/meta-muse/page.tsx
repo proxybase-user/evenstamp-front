@@ -473,8 +473,8 @@ export default function MetaMusePage() {
           />
           <div className="mt-6">
             <Callout tone="blue" title="Decide which actions are okay">
-              Allow the shopping trip, verify the checkout, and block the abuse
-              pattern.
+              Allow product browsing and require verification at checkout. Block
+              only the sessions that show abuse.
             </Callout>
           </div>
         </SeoSection>

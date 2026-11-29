@@ -276,10 +276,9 @@ export default function DeviceIdentityPage() {
               Device identity, explained for fraud and abuse teams.
             </h1>
             <p className="text-base leading-relaxed text-ink-body">
-              Cookies get cleared. Email addresses get aliased. IP addresses move
-              behind VPNs and proxies. Each of those signals can identify a
-              visitor for a while. None of them survives a determined repeat
-              abuser.
+              Cookies get cleared, email addresses get aliased, and IP addresses
+              move behind VPNs and proxies. Each signal can identify a visitor
+              for a while, but none of them survives a determined repeat abuser.
             </p>
             <p className="text-base leading-relaxed text-ink-body">
               Device identity is the layer underneath those signals. It asks a

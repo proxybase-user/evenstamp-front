@@ -45,8 +45,11 @@ export default function SiteFooter() {
               { label: 'Bot Biometrics', href: '/#architecture' },
               { label: 'Device Identity', href: '/device-identity' },
               { label: 'E-commerce Fraud Detection', href: '/ecommerce-fraud-detection' },
+              { label: 'Bot Detection', href: '/bot-detection' },
               { label: 'FingerprintJS Alternative', href: '/alternatives/fingerprintjs' },
               { label: 'AI Agent Detection', href: '/ai-agent-detection' },
+              { label: 'Canvas Fingerprinting', href: '/canvas-fingerprinting' },
+              { label: 'TLS Fingerprinting', href: '/tls-fingerprinting' },
               { label: 'Self-Hosted Sovereign', href: '/pricing' },
             ]}
           />

@@ -44,7 +44,7 @@ export default function Hero() {
 
               {/* Headline */}
               <h1 className="text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.5px] sm:text-5xl sm:leading-[1.05] sm:tracking-[-0.8px] lg:text-[62px] xl:text-[70px] break-words">
-                Know when it&apos;s the same person, even if they clear cookies, switch browsers, or use a VPN.
+                Recognize the same device, even when someone clears cookies, switches browsers, or uses a VPN.
               </h1>
 
               {/* Sub-headline / lead paragraph */}
@@ -52,7 +52,7 @@ export default function Hero() {
                 Scammers and bots hide behind Incognito mode, VPNs, and
                 &quot;anti-detect&quot; browsers to burn through free trials, abuse promo codes,
                 and create fake accounts. Evenstamp looks past the browser to identify the
-                actual computer or phone, so one person can&apos;t pretend to be a hundred.
+                actual computer or phone, so one device can&apos;t stand in for a hundred accounts.
               </p>
 
               {/* Buttons */}

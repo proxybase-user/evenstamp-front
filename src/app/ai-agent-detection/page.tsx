@@ -191,7 +191,7 @@ const LAYERS: Array<{
       <>
         The page, the action, account age, transaction value, and promo history. A
         product-page browse, a checkout, and a promo redemption carry different
-        risk. Detection without intent produces bad policy.
+        risk. Detection without intent leads to bad policy.
       </>
     ),
   },
@@ -312,7 +312,7 @@ export default function AiAgentDetectionPage() {
           <div className="max-w-3xl space-y-5">
             <div className="eyebrow">// AI agent detection</div>
             <h1 className="text-3xl font-semibold leading-[1.05] text-ink sm:text-5xl lg:text-[56px]">
-              Your next bot may arrive in a real Chrome browser.
+              AI agents now arrive in real Chrome browsers.
             </h1>
             <p className="text-base leading-relaxed text-ink-body">
               Meta Muse, xAI’s Grok Bot, Comet, and ChatGPT Atlas drive real

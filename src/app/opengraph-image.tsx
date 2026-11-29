@@ -150,9 +150,9 @@ export default async function Image() {
               maxWidth: '920px',
             }}
           >
-            Recognize every visitor across Chrome, Safari, and Firefox — even when
-            they clear cookies, switch browsers, or use VPNs. Physical hardware
-            identification and instant 0–100 risk scoring.
+            Recognize the same device across Chrome, Safari, and Firefox, even
+            when someone clears cookies, switches browsers, or uses a VPN.
+            Physical hardware identification and instant 0–100 risk scoring.
           </div>
         </div>
 

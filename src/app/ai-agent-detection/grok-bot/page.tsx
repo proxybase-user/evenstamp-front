@@ -341,7 +341,7 @@ export default function GrokBotPage() {
                 Grok Bot launched in beta in August 2026 on desktop and iOS,
                 initially for high-tier xAI and Cursor subscribers, with an
                 enterprise waitlist. The interface hides model pickers and tool
-                logs. The product is the agent.
+                logs, so the agent itself is the product.
               </p>
             </article>
           </div>
@@ -431,7 +431,7 @@ export default function GrokBotPage() {
         <SeoSection
           id="evenstamp"
           eyebrow="// How Evenstamp handles Grok Bot"
-          title="Verify when possible. Identify the machine when not."
+          title="Verify agents when possible, and identify the machine when no signature exists."
           intro="Evenstamp combines signature policy with device identity and behavior. It recognizes the machine without knowing the agent’s name."
         >
           <CardGrid

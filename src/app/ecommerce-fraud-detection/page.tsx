@@ -189,9 +189,9 @@ export default function EcommerceFraudDetectionPage() {
               E-commerce fraud detection starts with the device behind the order.
             </h1>
             <p className="text-base leading-relaxed text-ink-body">
-              A payment fraud tool scores the transaction. It sees a new card, a
-              new email, and a plausible billing address. It does not see that the
-              same laptop opened five accounts this week.
+              A payment fraud tool scores the transaction: a new card, a new
+              email, a plausible billing address. It cannot see that the same
+              laptop opened five accounts this week.
             </p>
             <p className="text-base leading-relaxed text-ink-body">
               Device identity fills that gap. Evenstamp links repeat sessions

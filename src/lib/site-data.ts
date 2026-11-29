@@ -215,7 +215,7 @@ export const COMPARISON_ROWS = [
 
 export const FAQ_ITEMS = [
   {
-    question: 'How does Evenstamp recognize the same person across different browsers?',
+    question: 'How does Evenstamp recognize the same device across different browsers?',
     answer:
       'Cookies, IP addresses, and User-Agents change when a visitor switches from Chrome to Firefox or opens Incognito. The hardware does not. Evenstamp tests graphics rendering, screen and font metrics, and network timing to recognize the same device regardless of browser or disguise tool.',
   },

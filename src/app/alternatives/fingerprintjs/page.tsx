@@ -223,7 +223,7 @@ export default function FingerprintJsAlternativePage() {
           id="fingerprint-strengths"
           eyebrow="// What Fingerprint does well"
           title="A mature platform with broad SDK coverage."
-          intro="Fingerprint has real strengths. Start with those."
+          intro="Fingerprint has real strengths, and the comparison should start there."
         >
           <CardGrid
             items={[
@@ -277,7 +277,7 @@ export default function FingerprintJsAlternativePage() {
         <SeoSection
           id="why-alternatives"
           eyebrow="// Why teams look elsewhere"
-          title="The reasons usually come down to cost, control, or identity model."
+          title="The reasons usually involve cost, control, or the identity model."
           intro="Each question has a different answer depending on volume, risk tolerance, and where your data is allowed to live."
         >
           <CardGrid
