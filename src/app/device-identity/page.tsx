@@ -172,7 +172,14 @@ const USE_CASES: Array<{
       <>
         One person creates many accounts across browsers, cookie jars, and
         networks. Device identity links the sessions that account-level checks
-        treat as strangers.
+        treat as strangers. See the{' '}
+        <a
+          href="/multi-accounting"
+          className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+        >
+          multi-accounting playbook
+        </a>
+        .
       </>
     ),
   },
@@ -183,7 +190,14 @@ const USE_CASES: Array<{
       <>
         Repeat signups for welcome codes, referral bonuses, or free trials.
         Detecting the device behind the account is more durable than checking the
-        email address.
+        email address. See the{' '}
+        <a
+          href="/free-trial-abuse"
+          className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+        >
+          free trial abuse playbook
+        </a>
+        .
       </>
     ),
   },

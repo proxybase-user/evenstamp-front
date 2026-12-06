@@ -125,7 +125,14 @@ const BOT_TYPES: Array<{
       <>
         A new email and a cleared cookie look like a new customer. The laptop
         does not. Device history exposes repeat redemptions that account-level
-        checks miss.
+        checks miss. See the{' '}
+        <a
+          href="/free-trial-abuse"
+          className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+        >
+          free trial abuse playbook
+        </a>
+        .
       </>
     ),
   },

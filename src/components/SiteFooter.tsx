@@ -39,7 +39,8 @@ export default function SiteFooter() {
           <FooterColumn
             title="Solutions"
             links={[
-              { label: 'Stop Multi-Accounting', href: '/#detection' },
+              { label: 'Stop Multi-Accounting', href: '/multi-accounting' },
+              { label: 'Free Trial Abuse', href: '/free-trial-abuse' },
               { label: 'Block Promo Abuse', href: '/#detection' },
               { label: 'Unmask Stealth VPNs', href: '/#architecture' },
               { label: 'Bot Biometrics', href: '/#architecture' },
