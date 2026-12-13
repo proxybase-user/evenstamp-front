@@ -315,7 +315,14 @@ export default function MultiAccountingPage() {
                   <>
                     Accounts exist to redeem sign-up credits, referral bonuses,
                     and promotions, then move value to one beneficiary. The
-                    accounts are the mechanism; the payout is the goal.
+                    accounts are the mechanism; the payout is the goal. See the{' '}
+                    <a
+                      href="/free-trial-abuse"
+                      className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+                    >
+                      free trial abuse playbook
+                    </a>{' '}
+                    for the SaaS version of this loop.
                   </>
                 ),
               },

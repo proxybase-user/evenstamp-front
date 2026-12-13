@@ -23,13 +23,15 @@ const siteUrl = getBaseUrl();
 const canonicalUrl = `${siteUrl}/ecommerce-fraud-detection`;
 
 export const metadata: Metadata = {
-  title: 'E-commerce Fraud Detection: Device-Level Abuse',
+  title: 'E-commerce Fraud Prevention & Detection: Device-Level Abuse',
   description:
-    'E-commerce fraud detection that links repeat devices across browsers and VPNs. Stop fake accounts, promo abuse, and reseller bots before checkout.',
+    'E-commerce fraud prevention and detection that links repeat devices across browsers and VPNs. Stop fake accounts, promo abuse, and reseller bots before checkout.',
   keywords: [
     'e-commerce fraud detection',
     'ecommerce fraud detection',
     'e-commerce fraud prevention',
+    'ecommerce fraud prevention software',
+    'ecommerce fraud prevention tools',
     'online store fraud detection',
     'fake account detection',
     'promo abuse prevention',
@@ -38,21 +40,32 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: canonicalUrl },
   openGraph: {
-    title: 'E-commerce Fraud Detection: Device-Level Abuse',
+    title: 'E-commerce Fraud Prevention & Detection: Device-Level Abuse',
     description:
-      'E-commerce fraud detection that links repeat devices across browsers and VPNs. Stop fake accounts, promo abuse, and reseller bots before checkout.',
+      'E-commerce fraud prevention and detection that links repeat devices across browsers and VPNs. Stop fake accounts, promo abuse, and reseller bots before checkout.',
     url: canonicalUrl,
     type: 'article',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'E-commerce Fraud Detection: Device-Level Abuse',
+    title: 'E-commerce Fraud Prevention & Detection: Device-Level Abuse',
     description:
-      'E-commerce fraud detection that links repeat devices across browsers and VPNs. Stop fake accounts, promo abuse, and reseller bots before checkout.',
+      'E-commerce fraud prevention and detection that links repeat devices across browsers and VPNs. Stop fake accounts, promo abuse, and reseller bots before checkout.',
   },
 };
 
 const FAQ_ITEMS = [
+  {
+    question:
+      'What is the difference between e-commerce fraud prevention and detection?',
+    answer:
+      'Detection identifies suspicious activity once it appears: an unusual order, a new account, a failed payment pattern. Prevention acts before the loss: limit signups, gate promotions, hold a risky checkout. Teams usually need both, and device identity can inform either decision.',
+  },
+  {
+    question: 'What are the best e-commerce fraud prevention tools?',
+    answer:
+      'The categories solve different problems. Transaction risk scoring catches payment fraud. Device identity catches the same machine behind new accounts, cleared cookies, and new browsers. Bot management handles scripts, and manual review still catches the odd case. Pick the layer your stack is missing, then test two or three candidates on your own traffic before you commit.',
+  },
   {
     question: 'Is Evenstamp a payment fraud tool?',
     answer:
@@ -143,21 +156,22 @@ const ABUSE_PATTERNS: Array<{
 export default function EcommerceFraudDetectionPage() {
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'E-commerce Fraud Detection', path: '/ecommerce-fraud-detection' },
+    { name: 'E-commerce Fraud Prevention', path: '/ecommerce-fraud-detection' },
   ]);
   const faqSchema = getFaqSchema(FAQ_ITEMS);
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: 'E-commerce Fraud Detection: See the Device Behind the Order',
+    headline: 'E-commerce Fraud Prevention & Detection: The Device Behind the Order',
     description:
       'How device identity complements payment fraud tools to catch repeat accounts, promo abuse, and reseller bots in e-commerce.',
     url: canonicalUrl,
     datePublished: '2026-11-22',
-    dateModified: '2026-11-22',
+    dateModified: '2026-12-13',
     author: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     about: [
+      'E-commerce fraud prevention',
       'E-commerce fraud detection',
       'Device identity',
       'Promo abuse prevention',
@@ -184,9 +198,9 @@ export default function EcommerceFraudDetectionPage() {
               <span className="px-2">/</span>
               <span className="text-ink">E-commerce Fraud Detection</span>
             </nav>
-            <div className="eyebrow">// E-commerce fraud detection</div>
+            <div className="eyebrow">// E-commerce fraud prevention &amp; detection</div>
             <h1 className="text-3xl font-semibold leading-[1.05] text-ink sm:text-5xl lg:text-[56px]">
-              E-commerce fraud detection starts with the device behind the order.
+              E-commerce fraud prevention starts with the device behind the order.
             </h1>
             <p className="text-base leading-relaxed text-ink-body">
               A payment fraud tool scores the transaction: a new card, a new
@@ -207,7 +221,7 @@ export default function EcommerceFraudDetectionPage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-11-22 · Complements payment fraud and business rules
+              Last updated 2026-12-13 · Complements payment fraud and business rules
             </p>
           </div>
           <div className="mt-8">
@@ -320,6 +334,65 @@ export default function EcommerceFraudDetectionPage() {
             ]}
             caption="Evenstamp is not a payment processor. It feeds the identity signal into the systems that already make payment and fulfillment decisions."
           />
+        </SeoSection>
+
+        <SeoSection
+          id="evaluating-tools"
+          eyebrow="// Choosing tools"
+          title="How to evaluate ecommerce fraud prevention software."
+          intro="Detection finds a suspicious order after it appears. Prevention makes a decision before the loss: limit the signup, gate the promo, hold the checkout. Most fraud programs need both, and most tools cover only one part."
+        >
+          <CompareTable
+            headers={['Approach', 'What it catches', 'What it misses']}
+            rows={[
+              [
+                'Transaction risk scoring (Stripe Radar, Signifyd, SEON)',
+                'Stolen cards, unusual order values, and velocity across payment data',
+                'The same device behind new accounts, emails, cards, and promotions',
+              ],
+              [
+                'Device identity (Fingerprint, Evenstamp)',
+                'Repeat devices across accounts, browsers, cookie clears, and VPNs',
+                'First-time devices and shared family or office machines without a policy',
+              ],
+              [
+                'Bot management and CAPTCHA (Cloudflare, hCaptcha)',
+                'Scripted traffic, credential stuffing bursts, automated checkout',
+                'Manual multi-accounting by a person changing the wrapper',
+              ],
+              [
+                'Manual review',
+                'Context-rich edge cases that need judgment',
+                'Volume, speed, and repeatable thresholds',
+              ],
+            ]}
+            caption="Categories overlap, and many vendors bundle several approaches. The table describes what each category is built to catch, not any vendor's full feature list. Test candidates on your own traffic."
+          />
+          <div className="mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-ink-body">
+            <p>
+              Questions for every evaluation: which layer does the tool actually
+              see, what evidence survives a cookie clear or a browser switch, how
+              are false positives handled, where does the data live, and what does
+              the invoice look like at your monthly volume.
+            </p>
+            <p>
+              Device identity answers the repeat-account question. The{' '}
+              <a
+                href="/free-trial-abuse"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                free trial abuse playbook
+              </a>{' '}
+              shows the reset loop in detail, and{' '}
+              <a
+                href="/multi-accounting"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                multi-accounting detection
+              </a>{' '}
+              covers the version where one operator runs many accounts.
+            </p>
+          </div>
         </SeoSection>
 
         <SeoSection
@@ -447,7 +520,7 @@ export default function EcommerceFraudDetectionPage() {
         <SeoSection
           id="faq"
           eyebrow="// FAQ"
-          title="E-commerce fraud detection questions"
+          title="E-commerce fraud prevention questions"
           intro="Short answers for teams evaluating the identity layer."
         >
           <FaqList items={FAQ_ITEMS} />

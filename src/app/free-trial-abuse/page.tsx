@@ -22,7 +22,7 @@ import {
 
 const siteUrl = getBaseUrl();
 const canonicalUrl = `${siteUrl}/free-trial-abuse`;
-const LAST_UPDATED = '2026-12-06';
+const LAST_UPDATED = '2026-12-13';
 
 export const metadata: Metadata = {
   title: 'Free Trial Abuse: How to Stop Repeat Signups',
@@ -56,6 +56,11 @@ export const metadata: Metadata = {
 };
 
 const FAQ_ITEMS = [
+  {
+    question: 'How do AI credits change free trial abuse?',
+    answer:
+      'Metered trials turn every reset into a direct cost: API calls, GPU minutes, model tokens, or storage. A per-account limit does not help when the same device can open a new account. Track usage by DeviceID and cap the credit pool per device so a second trial on the same machine inherits the used state.',
+  },
   {
     question: 'Will this block legitimate users on shared devices?',
     answer:
@@ -168,7 +173,7 @@ export default function FreeTrialAbusePage() {
     description:
       'A practical guide to free trial abuse detection and prevention using cross-browser device identity, behavior, and network evidence.',
     url: canonicalUrl,
-    datePublished: LAST_UPDATED,
+    datePublished: '2026-12-06',
     dateModified: LAST_UPDATED,
     author: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
@@ -220,7 +225,7 @@ export default function FreeTrialAbusePage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-12-06 · Product limits checked against the
+              Last updated 2026-12-13 · Product limits checked against the
               pricing page
             </p>
           </div>
@@ -324,6 +329,41 @@ export default function FreeTrialAbusePage() {
               },
             ]}
           />
+        </SeoSection>
+
+        <SeoSection
+          id="compute-cost"
+          eyebrow="// Why it matters now"
+          title="Free trial abuse is now a compute-cost problem."
+          intro="When a trial bundles API calls, GPU minutes, model tokens, or storage, every reset is a real bill. The wrapper costs pennies; the compute behind it does not."
+        >
+          <div className="max-w-3xl space-y-4 text-sm leading-relaxed text-ink-body">
+            <p>
+              Trials used to be a seat and a few clicks. Now many trials are
+              metered usage: credits, generations, tokens, or compute minutes.
+              A person who takes ten trials burns ten credit pools you pay for,
+              and the reset loop above still applies.
+            </p>
+            <p>
+              Cap the credit pool per device, not per account. If a DeviceID has
+              already consumed a trial, the next account on that machine should
+              inherit the used state instead of starting a fresh grant. The{' '}
+              <a
+                href="/multi-accounting"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                multi-accounting playbook
+              </a>{' '}
+              covers the version where one operator runs hundreds of accounts.
+            </p>
+          </div>
+          <div className="mt-6">
+            <Callout tone="yellow" title="One trial per device includes the credits">
+              Bind the metered grant to the same DeviceID as the trial. If a
+              second signup is blocked but credits are keyed to the email
+              address, the loop reopens.
+            </Callout>
+          </div>
         </SeoSection>
 
         <SeoSection
@@ -606,7 +646,7 @@ export default function FreeTrialAbusePage() {
                 'Regulated and high-volume teams',
               ],
             ]}
-            caption="Source: Evenstamp pricing page, checked 2026-12-06. Overage is $0.80 per 10,000 checks on Starter, $0.50 on Growth, and $0.30 on Scale Cloud. Paid plans include a 14-day free trial."
+            caption="Source: Evenstamp pricing page, checked 2026-12-13. Overage is $0.80 per 10,000 checks on Starter, $0.50 on Growth, and $0.30 on Scale Cloud. Paid plans include a 14-day free trial."
           />
           <div className="mt-6">
             <p className="max-w-3xl text-sm leading-relaxed text-ink-body">
@@ -638,7 +678,7 @@ export default function FreeTrialAbusePage() {
           id="sources"
           eyebrow="// Sources"
           title="Where these claims come from"
-          intro="Product limits and prices were checked against Evenstamp pages on December 6, 2026. External links describe anti-detect browser capabilities."
+          intro="Product limits and prices were checked against Evenstamp pages on December 13, 2026. External links describe anti-detect browser capabilities."
         >
           <SourceList items={SOURCES} />
         </SeoSection>

@@ -24,9 +24,9 @@ const siteUrl = getBaseUrl();
 const canonicalUrl = `${siteUrl}/alternatives/fingerprintjs`;
 
 export const metadata: Metadata = {
-  title: 'FingerprintJS Alternatives: Pricing and Self-Hosting',
+  title: 'FingerprintJS Pricing & Alternatives (2026): OSS vs Pro vs Self-Hosted',
   description:
-    'Compare FingerprintJS and Evenstamp on price, cross-browser identity, self-hosting, and bot signals. Equal-volume pricing checked November 2026.',
+    'FingerprintJS pricing and alternatives: equal-volume cost vs Fingerprint Pro, self-hosting, and cross-browser identity. Prices checked December 2026.',
   keywords: [
     'fingerprintjs alternative',
     'fingerprint pro alternative',
@@ -37,21 +37,26 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: canonicalUrl },
   openGraph: {
-    title: 'FingerprintJS Alternatives: Pricing and Self-Hosting',
+    title: 'FingerprintJS Pricing & Alternatives (2026): OSS vs Pro vs Self-Hosted',
     description:
-      'Compare FingerprintJS and Evenstamp on price, cross-browser identity, self-hosting, and bot signals. Equal-volume pricing checked November 2026.',
+      'FingerprintJS pricing and alternatives: equal-volume cost vs Fingerprint Pro, self-hosting, and cross-browser identity. Prices checked December 2026.',
     url: canonicalUrl,
     type: 'article',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'FingerprintJS Alternatives: Pricing and Self-Hosting',
+    title: 'FingerprintJS Pricing & Alternatives (2026): OSS vs Pro vs Self-Hosted',
     description:
-      'Compare FingerprintJS and Evenstamp on price, cross-browser identity, self-hosting, and bot signals. Equal-volume pricing checked November 2026.',
+      'FingerprintJS pricing and alternatives: equal-volume cost vs Fingerprint Pro, self-hosting, and cross-browser identity. Prices checked December 2026.',
   },
 };
 
 const FAQ_ITEMS = [
+  {
+    question: 'What does FingerprintJS cost in 2026?',
+    answer:
+      'The FingerprintJS open-source library is free. Fingerprint’s pricing page, checked December 13, 2026, lists a free tier of 1,000 web/iOS API calls per month, Pro Plus from $99 per month for 20,000 calls, and $4 for each additional 1,000 calls. Enterprise pricing is custom.',
+  },
   {
     question: 'Is Evenstamp a drop-in replacement for FingerprintJS?',
     answer:
@@ -60,7 +65,7 @@ const FAQ_ITEMS = [
   {
     question: 'Does Fingerprint offer self-hosting?',
     answer:
-      'Fingerprint’s public pricing page lists Free, Pro Plus, and custom Enterprise plans. It did not describe a self-hosted deployment when we checked on November 22, 2026. Confirm current options with Fingerprint sales.',
+      'Fingerprint’s public pricing page lists Free, Pro Plus, and custom Enterprise plans. It did not describe a self-hosted deployment when we checked on December 13, 2026. Confirm current options with Fingerprint sales.',
   },
   {
     question: 'How much cheaper is Evenstamp?',
@@ -134,12 +139,12 @@ export default function FingerprintJsAlternativePage() {
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: 'FingerprintJS Alternatives: Pricing and Self-Hosting',
+    headline: 'FingerprintJS Pricing & Alternatives (2026): OSS vs Pro vs Self-Hosted',
     description:
       'A dated comparison of FingerprintJS and Evenstamp on equal-volume pricing, self-hosting, cross-browser identity, and bot signals.',
     url: canonicalUrl,
     datePublished: '2026-11-22',
-    dateModified: '2026-11-22',
+    dateModified: '2026-12-13',
     author: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     about: [
@@ -175,13 +180,13 @@ export default function FingerprintJsAlternativePage() {
             </nav>
             <div className="eyebrow">// Buyer&apos;s guide</div>
             <h1 className="text-3xl font-semibold leading-[1.05] text-ink sm:text-5xl lg:text-[56px]">
-              FingerprintJS alternatives: pricing, self-hosting, and cross-browser identity.
+              FingerprintJS pricing and alternatives: OSS, Pro, and self-hosted.
             </h1>
             <p className="text-base leading-relaxed text-ink-body">
               Fingerprint is a mature device intelligence platform with a strong
               open-source library. Teams look at alternatives for cost at scale,
               self-hosted deployment, or a different identity model. This page
-              compares public facts as of November 22, 2026.
+              compares public facts as of December 13, 2026.
             </p>
             <div className="flex flex-wrap gap-3">
               <a href="#pricing" className="button-primary !text-xs !py-2">
@@ -192,7 +197,7 @@ export default function FingerprintJsAlternativePage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-11-22 · Verify current vendor pricing before you buy
+              Last updated 2026-12-13 · Verify current vendor pricing before you buy
             </p>
           </div>
           <div className="mt-8">
@@ -336,7 +341,7 @@ export default function FingerprintJsAlternativePage() {
           id="pricing"
           eyebrow="// Pricing"
           title="Equal-volume pricing, using published list prices."
-          intro="Per-call rates are easy to quote and easy to misread. The table below estimates the monthly invoice at four volumes, using each vendor's public list price on November 22, 2026."
+          intro="Per-call rates are easy to quote and easy to misread. The table below estimates the monthly invoice at four volumes, using each vendor's public list price on December 13, 2026."
         >
           <CompareTable
             headers={[
@@ -430,7 +435,7 @@ export default function FingerprintJsAlternativePage() {
                 '$0.80 per 10,000 on Starter; $0.50 on Growth; $0.30 on Scale Cloud',
               ],
             ]}
-            caption="Product claims are the vendors' own. This table reflects public pages on November 22, 2026. Limits, tiers, and packaging change; confirm details with each vendor."
+            caption="Product claims are the vendors' own. This table reflects public pages on December 13, 2026. Limits, tiers, and packaging change; confirm details with each vendor."
           />
         </SeoSection>
 
@@ -593,7 +598,7 @@ export default function FingerprintJsAlternativePage() {
           id="sources"
           eyebrow="// Sources"
           title="Where these numbers come from"
-          intro="Vendor pricing and packaging change. These are the public pages behind the comparison, checked on November 22, 2026."
+          intro="Vendor pricing and packaging change. These are the public pages behind the comparison, checked on December 13, 2026."
         >
           <SourceList items={SOURCES} />
         </SeoSection>
