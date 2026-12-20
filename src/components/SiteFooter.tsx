@@ -41,10 +41,11 @@ export default function SiteFooter() {
             links={[
               { label: 'Stop Multi-Accounting', href: '/multi-accounting' },
               { label: 'Free Trial Abuse', href: '/free-trial-abuse' },
-              { label: 'Block Promo Abuse', href: '/#detection' },
+              { label: 'Promo Abuse Prevention', href: '/promo-abuse' },
               { label: 'Unmask Stealth VPNs', href: '/#architecture' },
               { label: 'Bot Biometrics', href: '/#architecture' },
               { label: 'Device Identity', href: '/device-identity' },
+              { label: 'Device Fingerprinting', href: '/device-fingerprinting' },
               { label: 'E-commerce Fraud Detection', href: '/ecommerce-fraud-detection' },
               { label: 'Bot Detection', href: '/bot-detection' },
               { label: 'FingerprintJS Alternative', href: '/alternatives/fingerprintjs' },

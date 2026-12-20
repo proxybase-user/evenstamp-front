@@ -131,6 +131,13 @@ const BOT_TYPES: Array<{
           className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
         >
           free trial abuse playbook
+        </a>{' '}
+        and{' '}
+        <a
+          href="/promo-abuse"
+          className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+        >
+          promo abuse prevention
         </a>
         .
       </>
@@ -185,7 +192,7 @@ export default function BotDetectionPage() {
       'How device identity, hardware probes, behavior, and wire telemetry combine to detect scrapers, scalpers, credential stuffers, and AI agents.',
     url: canonicalUrl,
     datePublished: '2026-11-29',
-    dateModified: '2026-11-29',
+    dateModified: '2026-12-20',
     author: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     about: [
@@ -244,7 +251,7 @@ export default function BotDetectionPage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-11-29 · Complements WAF, CAPTCHA, and rate limits
+              Last updated 2026-12-20 · Complements WAF, CAPTCHA, and rate limits
             </p>
           </div>
           <div className="mt-8">
@@ -538,6 +545,14 @@ export default function BotDetectionPage() {
                   AI agent detection guide
                 </a>{' '}
                 covers browser-use agents and why they need a separate policy.
+                The{' '}
+                <a
+                  href="/device-fingerprinting"
+                  className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+                >
+                  device fingerprinting guide
+                </a>{' '}
+                covers the signal stack in depth.
               </p>
             </Callout>
           </div>

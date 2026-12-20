@@ -22,7 +22,7 @@ import {
 
 const siteUrl = getBaseUrl();
 const canonicalUrl = `${siteUrl}/multi-accounting`;
-const LAST_UPDATED = '2026-12-06';
+const LAST_UPDATED = '2026-12-20';
 
 export const metadata: Metadata = {
   title: 'Account Farming and Multi-Accounting Detection',
@@ -173,7 +173,7 @@ export default function MultiAccountingPage() {
     description:
       'A practical guide to linking farmed and duplicate accounts with cross-browser device identity, behavior, and network evidence.',
     url: canonicalUrl,
-    datePublished: LAST_UPDATED,
+    datePublished: '2026-12-06',
     dateModified: LAST_UPDATED,
     author: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
@@ -228,7 +228,7 @@ export default function MultiAccountingPage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-12-06 · Product limits checked against the
+              Last updated 2026-12-20 · Product limits checked against the
               pricing page
             </p>
           </div>
@@ -322,7 +322,14 @@ export default function MultiAccountingPage() {
                     >
                       free trial abuse playbook
                     </a>{' '}
-                    for the SaaS version of this loop.
+                    for the SaaS version of this loop, or{' '}
+                    <a
+                      href="/promo-abuse"
+                      className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+                    >
+                      promo abuse prevention
+                    </a>{' '}
+                    for coupon and referral abuse.
                   </>
                 ),
               },
@@ -424,7 +431,14 @@ export default function MultiAccountingPage() {
                       >
                         how device identity works
                       </a>
-                      .
+                      . The{' '}
+                      <a
+                        href="/device-fingerprinting"
+                        className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+                      >
+                        device fingerprinting guide
+                      </a>{' '}
+                      covers the signal layers behind it.
                     </>
                   ),
                 },

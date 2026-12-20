@@ -22,7 +22,7 @@ import {
 
 const siteUrl = getBaseUrl();
 const canonicalUrl = `${siteUrl}/free-trial-abuse`;
-const LAST_UPDATED = '2026-12-13';
+const LAST_UPDATED = '2026-12-20';
 
 export const metadata: Metadata = {
   title: 'Free Trial Abuse: How to Stop Repeat Signups',
@@ -225,7 +225,7 @@ export default function FreeTrialAbusePage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-12-13 · Product limits checked against the
+              Last updated 2026-12-20 · Product limits checked against the
               pricing page
             </p>
           </div>
@@ -355,6 +355,14 @@ export default function FreeTrialAbusePage() {
                 multi-accounting playbook
               </a>{' '}
               covers the version where one operator runs hundreds of accounts.
+              The same loop drives welcome codes and referral bonuses; the{' '}
+              <a
+                href="/promo-abuse"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                promo abuse playbook
+              </a>{' '}
+              covers that version.
             </p>
           </div>
           <div className="mt-6">
@@ -434,7 +442,14 @@ export default function FreeTrialAbusePage() {
                     >
                       canvas fingerprinting
                     </a>
-                    .
+                    . The{' '}
+                    <a
+                      href="/device-fingerprinting"
+                      className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+                    >
+                      device fingerprinting guide
+                    </a>{' '}
+                    explains how the layers combine.
                   </>
                 ),
               },

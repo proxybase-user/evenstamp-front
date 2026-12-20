@@ -146,7 +146,7 @@ export default function TlsFingerprintingPage() {
       'A technical guide to TLS fingerprinting, JA3 versus JA4, edge termination, and how handshake signals combine with device identity.',
     url: canonicalUrl,
     datePublished: '2026-11-29',
-    dateModified: '2026-11-29',
+    dateModified: '2026-12-20',
     author: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     about: [
@@ -204,7 +204,7 @@ export default function TlsFingerprintingPage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-11-29 · Technical guide
+              Last updated 2026-12-20 · Technical guide
             </p>
           </div>
           <div className="mt-8">
@@ -457,7 +457,15 @@ export default function TlsFingerprintingPage() {
               >
                 bot detection guide
               </a>{' '}
-              shows how the combined score drives access decisions.
+              shows how the combined score drives access decisions. The{' '}
+              <a
+                href="/device-fingerprinting"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                device fingerprinting guide
+              </a>{' '}
+              covers how the handshake sits alongside browser and behavior
+              signals.
             </p>
           </div>
           <div className="mt-6">

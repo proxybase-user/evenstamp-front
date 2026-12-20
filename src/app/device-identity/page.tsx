@@ -196,6 +196,13 @@ const USE_CASES: Array<{
           className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
         >
           free trial abuse playbook
+        </a>{' '}
+        and{' '}
+        <a
+          href="/promo-abuse"
+          className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+        >
+          promo abuse prevention
         </a>
         .
       </>
@@ -255,7 +262,7 @@ export default function DeviceIdentityPage() {
       'How device identity works, how it differs from a device fingerprint, and how fraud teams use it to recognize repeat devices across browsers and networks.',
     url: canonicalUrl,
     datePublished: '2026-11-22',
-    dateModified: '2026-11-22',
+    dateModified: '2026-12-20',
     author: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     about: [
@@ -308,7 +315,7 @@ export default function DeviceIdentityPage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-11-22 · Based on public product documentation
+              Last updated 2026-12-20 · Based on public product documentation
             </p>
           </div>
           <div className="mt-8">
@@ -427,6 +434,19 @@ export default function DeviceIdentityPage() {
             ]}
             caption="A library that hashes browser attributes gives you a fingerprint. A system that matches fingerprints, handles collisions, and reports confidence gives you device identity."
           />
+          <div className="mt-6 max-w-3xl text-sm leading-relaxed text-ink-body">
+            <p>
+              For a full walkthrough of the signals, the matching stages, and
+              the questions to ask a vendor, see the{' '}
+              <a
+                href="/device-fingerprinting"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                device fingerprinting guide
+              </a>
+              .
+            </p>
+          </div>
         </SeoSection>
 
         <SeoSection

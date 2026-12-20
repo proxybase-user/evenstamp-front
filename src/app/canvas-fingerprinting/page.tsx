@@ -147,7 +147,7 @@ export default function CanvasFingerprintingPage() {
       'A technical guide to canvas fingerprinting, canvas farbling, anti-detect spoofing, and why readback consistency matters more than a single hash.',
     url: canonicalUrl,
     datePublished: '2026-11-29',
-    dateModified: '2026-11-29',
+    dateModified: '2026-12-20',
     author: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     about: [
@@ -204,7 +204,7 @@ export default function CanvasFingerprintingPage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-11-29 · Technical guide
+              Last updated 2026-12-20 · Technical guide
             </p>
           </div>
           <div className="mt-8">
@@ -399,7 +399,14 @@ export default function CanvasFingerprintingPage() {
               >
                 bot detection guide
               </a>{' '}
-              shows how the same signals feed automation decisions.
+              shows how the same signals feed automation decisions. The{' '}
+              <a
+                href="/device-fingerprinting"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                device fingerprinting guide
+              </a>{' '}
+              covers how canvas fits with the other signal layers.
             </p>
           </div>
         </SeoSection>

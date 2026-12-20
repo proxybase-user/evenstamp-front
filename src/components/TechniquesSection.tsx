@@ -89,6 +89,13 @@ export default function TechniquesSection() {
       </div>
       <div className="mt-8 flex flex-wrap gap-3">
         <a
+          href="/device-fingerprinting"
+          className="button-secondary !text-xs !py-2"
+          data-umami-event="techniques-device-fingerprinting-click"
+        >
+          Device fingerprinting guide &rarr;
+        </a>
+        <a
           href="/device-identity"
           className="button-secondary !text-xs !py-2"
           data-umami-event="techniques-device-identity-click"

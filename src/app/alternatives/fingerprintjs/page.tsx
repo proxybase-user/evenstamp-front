@@ -55,7 +55,22 @@ const FAQ_ITEMS = [
   {
     question: 'What does FingerprintJS cost in 2026?',
     answer:
-      'The FingerprintJS open-source library is free. Fingerprint’s pricing page, checked December 13, 2026, lists a free tier of 1,000 web/iOS API calls per month, Pro Plus from $99 per month for 20,000 calls, and $4 for each additional 1,000 calls. Enterprise pricing is custom.',
+      'The FingerprintJS open-source library is free. Fingerprint’s pricing page, checked December 20, 2026, lists a free tier of 1,000 web/iOS API calls per month, Pro Plus from $99 per month for 20,000 calls, and $4 for each additional 1,000 calls. Enterprise pricing is custom.',
+  },
+  {
+    question: 'Is FingerprintJS free?',
+    answer:
+      'Yes. The open-source FingerprintJS library in the fingerprintjs/fingerprintjs repository is MIT-licensed and free to use. The commercial Fingerprint platform has a separate free tier: 1,000 API calls per month, plus up to 500,000 Android calls, on its public pricing page.',
+  },
+  {
+    question: 'What is the difference between FingerprintJS and Fingerprint Pro?',
+    answer:
+      'FingerprintJS is the client-side browser fingerprinting library: it hashes attributes in the browser and returns a visitor identifier. Fingerprint Pro, marketed as Fingerprint, is the commercial platform: client-side collection with server-side processing, over 100 browser and device signals, Smart Signals, and mobile SDKs, according to Fingerprint’s own documentation.',
+  },
+  {
+    question: 'What is the cheapest device fingerprinting alternative?',
+    answer:
+      'It depends on volume and how much you build yourself. The open-source FingerprintJS library is free, but you pay for the infrastructure and engineering to run matching. Among hosted platforms, using list prices checked December 20, 2026, Evenstamp Starter is $29 per month for 50,000 checks versus $99 per month for 20,000 web/iOS calls on Fingerprint Pro Plus. Compare equal-volume invoices and what each plan includes before you switch.',
   },
   {
     question: 'Is Evenstamp a drop-in replacement for FingerprintJS?',
@@ -65,12 +80,12 @@ const FAQ_ITEMS = [
   {
     question: 'Does Fingerprint offer self-hosting?',
     answer:
-      'Fingerprint’s public pricing page lists Free, Pro Plus, and custom Enterprise plans. It did not describe a self-hosted deployment when we checked on December 13, 2026. Confirm current options with Fingerprint sales.',
+      'Fingerprint’s public pricing page lists Free, Pro Plus, and custom Enterprise plans. It did not describe a self-hosted deployment when we checked on December 20, 2026. Confirm current options with Fingerprint sales.',
   },
   {
     question: 'How much cheaper is Evenstamp?',
     answer:
-      'At equal monthly volume, published list prices produce roughly 3.4x lower cost at 20,000 checks, 7.6x at 50,000, 12.9x at 250,000, and 20.2x at 1,000,000. The exact multiple depends on volume, billing cycle, and overage. The pricing table on this page shows the math.',
+      'At equal monthly volume, published list prices produce roughly 3.4x lower cost at 20,000 checks, 7.6x at 50,000, 5.3x at 100,000, 12.9x at 250,000, 10.1x at 500,000, and 20.2x at 1,000,000. The exact multiple depends on volume, billing cycle, and overage. The pricing table on this page shows the math.',
   },
   {
     question: 'Can Evenstamp link a Chrome session to a Firefox session?',
@@ -97,7 +112,9 @@ const FAQ_ITEMS = [
 const PRICING_ROWS = [
   ['20,000', '$99', '$29 (Starter)', '3.4x'],
   ['50,000', '$219', '$29 (Starter)', '7.6x'],
+  ['100,000', '$419', '$79 (Growth)', '5.3x'],
   ['250,000', '$1,019', '$79 (Growth)', '12.9x'],
+  ['500,000', '$2,019', '$199 (Scale / Sovereign)', '10.1x'],
   ['1,000,000', '$4,019', '$199 (Scale / Sovereign)', '20.2x'],
 ];
 
@@ -105,7 +122,7 @@ const SOURCES = [
   {
     label: 'Fingerprint: pricing',
     href: 'https://fingerprint.com/pricing/',
-    note: 'Pro Plus $99 for 20,000 web/iOS calls; $4 per additional 1,000',
+    note: 'Free 1,000 API calls per month; Pro Plus $99 for 20,000 web/iOS calls; $4 per additional 1,000 (checked December 20, 2026)',
   },
   {
     label: 'Fingerprint: device intelligence platform',
@@ -115,12 +132,22 @@ const SOURCES = [
   {
     label: 'FingerprintJS open-source repository',
     href: 'https://github.com/fingerprintjs/fingerprintjs',
-    note: 'Source-available browser fingerprinting library',
+    note: 'MIT-licensed browser fingerprinting library; README describes the accuracy gap versus the commercial platform',
+  },
+  {
+    label: 'SEON',
+    href: 'https://seon.io/',
+    note: 'Fraud prevention and AML platform combining email, phone, IP, device, and behavioral signals',
   },
   {
     label: 'Evenstamp: pricing',
     href: `${siteUrl}/pricing`,
     note: 'Starter, Growth, and Scale / Sovereign plan details',
+  },
+  {
+    label: 'Evenstamp: device fingerprinting',
+    href: `${siteUrl}/device-fingerprinting`,
+    note: 'How device fingerprinting works and how to evaluate vendors',
   },
   {
     label: 'Evenstamp: device identity',
@@ -132,7 +159,7 @@ const SOURCES = [
 export default function FingerprintJsAlternativePage() {
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Device Identity', path: '/device-identity' },
+    { name: 'Device Fingerprinting', path: '/device-fingerprinting' },
     { name: 'FingerprintJS Alternative', path: '/alternatives/fingerprintjs' },
   ]);
   const faqSchema = getFaqSchema(FAQ_ITEMS);
@@ -144,7 +171,7 @@ export default function FingerprintJsAlternativePage() {
       'A dated comparison of FingerprintJS and Evenstamp on equal-volume pricing, self-hosting, cross-browser identity, and bot signals.',
     url: canonicalUrl,
     datePublished: '2026-11-22',
-    dateModified: '2026-12-13',
+    dateModified: '2026-12-20',
     author: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     about: [
@@ -172,8 +199,8 @@ export default function FingerprintJsAlternativePage() {
                 Home
               </a>
               <span className="px-2">/</span>
-              <a href="/device-identity" className="hover:text-ink">
-                Device Identity
+              <a href="/device-fingerprinting" className="hover:text-ink">
+                Device Fingerprinting
               </a>
               <span className="px-2">/</span>
               <span className="text-ink">FingerprintJS Alternative</span>
@@ -186,7 +213,14 @@ export default function FingerprintJsAlternativePage() {
               Fingerprint is a mature device intelligence platform with a strong
               open-source library. Teams look at alternatives for cost at scale,
               self-hosted deployment, or a different identity model. This page
-              compares public facts as of December 13, 2026.
+              compares public facts as of December 20, 2026. The{' '}
+              <a
+                href="/device-fingerprinting"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                device fingerprinting guide
+              </a>{' '}
+              covers the underlying technology.
             </p>
             <div className="flex flex-wrap gap-3">
               <a href="#pricing" className="button-primary !text-xs !py-2">
@@ -197,7 +231,7 @@ export default function FingerprintJsAlternativePage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-12-13 · Verify current vendor pricing before you buy
+              Last updated 2026-12-20 · Verify current vendor pricing before you buy
             </p>
           </div>
           <div className="mt-8">
@@ -338,10 +372,109 @@ export default function FingerprintJsAlternativePage() {
         </SeoSection>
 
         <SeoSection
+          id="oss-vs-pro"
+          eyebrow="// Open source vs Pro"
+          title="FingerprintJS and Fingerprint Pro are different products with similar names."
+          intro="The open-source library and the commercial platform come from the same company but do different jobs. Fingerprint's own README and pricing page describe each."
+        >
+          <CompareTable
+            headers={[
+              '',
+              'FingerprintJS (open source)',
+              'Fingerprint Pro (commercial)',
+              'Evenstamp',
+            ]}
+            rows={[
+              [
+                'License',
+                'MIT',
+                'Commercial SaaS',
+                'Commercial SDK and engine; self-hosted option',
+              ],
+              [
+                'Signal processing',
+                'Client-side in the browser',
+                'Client-side collection with server-side processing, per the README',
+                'Client-side collection in a sealed envelope, server-side matching',
+              ],
+              [
+                'Signals',
+                'Browser attributes collected by the library',
+                'Over 100 browser and device signals plus network-level data, per the README',
+                'Browser, behavior, network edge, and identity graph findings',
+              ],
+              [
+                'Spoof resistance',
+                'README says fingerprints are vulnerable to spoofing and reverse engineering',
+                'Server-side checks, per Fingerprint',
+                'Cross-layer consistency checks and per-rule spoof findings',
+              ],
+              [
+                'Cross-browser identity',
+                'Not provided; the hash is browser-scoped',
+                'Yes, per public product claims',
+                'Yes, cross-browser hardware DeviceID',
+              ],
+              [
+                'Pricing',
+                'Free',
+                '$99/mo for 20,000 web/iOS calls, then $4 per 1,000',
+                '$29/mo for 50,000 checks',
+              ],
+              [
+                'Self-hosting',
+                'Library runs in your page; you build the matching',
+                'No self-hosted option on the public pricing page',
+                'Single-file Docker on Scale / Sovereign',
+              ],
+            ]}
+            caption="Sources: the FingerprintJS repository README and LICENSE file, and Fingerprint's pricing page, checked December 20, 2026. Fingerprint's commercial platform is marketed as Fingerprint; Pro Plus is its published self-serve plan."
+          />
+        </SeoSection>
+
+        <SeoSection
+          id="alternatives"
+          eyebrow="// Alternatives"
+          title="FingerprintJS alternatives compared by approach."
+          intro="Alternatives fall into four groups. Pick the group by the question you need answered: a browser hash, a device identity platform, a fraud suite, or a build of your own."
+        >
+          <CompareTable
+            headers={['Option', 'What it is', 'Best fit', 'Pricing model']}
+            rows={[
+              [
+                'FingerprintJS (open source) + self-build',
+                'MIT browser fingerprinting library. You collect, store, hash, and match',
+                'Teams with engineering time that want a browser hash and full ownership of the stack',
+                'Free library; you pay for infrastructure and maintenance',
+              ],
+              [
+                'Fingerprint Pro (Fingerprint)',
+                'Commercial device intelligence platform with web and mobile SDKs and Smart Signals',
+                'Mobile-first products, large enterprises, and teams that want a mature managed vendor',
+                'Free tier of 1,000 calls/mo; Pro Plus $99/mo for 20,000; $4 per 1,000 after',
+              ],
+              [
+                'SEON',
+                'Fraud prevention and AML platform combining email, phone, IP, device, and behavioral data',
+                'Teams that want enrichment and case review across email, phone, and device in one suite',
+                'Custom pricing through sales',
+              ],
+              [
+                'Evenstamp',
+                'Cross-browser DeviceID, 0-100 risk score, edge and behavior signals, self-hosted option',
+                'Web teams fighting multi-accounting, trial, and promo abuse at high volume',
+                '$29/mo for 50,000 checks; self-hosted on Scale / Sovereign',
+              ],
+            ]}
+            caption="Descriptions reflect public product pages checked December 20, 2026. Categories overlap, and vendors bundle features differently. Test candidates on your own traffic."
+          />
+        </SeoSection>
+
+        <SeoSection
           id="pricing"
           eyebrow="// Pricing"
           title="Equal-volume pricing, using published list prices."
-          intro="Per-call rates are easy to quote and easy to misread. The table below estimates the monthly invoice at four volumes, using each vendor's public list price on December 13, 2026."
+          intro="Per-call rates are easy to quote and easy to misread. The table below estimates the monthly invoice at six volumes, using each vendor's public list price on December 20, 2026."
         >
           <CompareTable
             headers={[
@@ -351,7 +484,7 @@ export default function FingerprintJsAlternativePage() {
               'Approx. difference',
             ]}
             rows={PRICING_ROWS}
-            caption="Method: Fingerprint Pro Plus is $99 for 20,000 web/iOS calls, then $4 per additional 1,000. Evenstamp is $29 for 50,000 checks (Starter), $79 for 250,000 (Growth), and $199 for 1,000,000 (Scale / Sovereign). Figures exclude annual discounts, taxes, and enterprise agreements. Fingerprint includes Android calls up to 500,000 per month on its public pricing page. Verify current pricing with each vendor before you buy."
+            caption="Method: Fingerprint Pro Plus is $99 for 20,000 web/iOS calls, then $4 per additional 1,000. Evenstamp figures use the plan whose included monthly quota covers the volume, the same way the pricing-page calculator picks a plan, with published overage above that quota. Because the plans are billed by tier, the multiple rises within a tier and drops when a larger plan applies. Figures exclude annual discounts, taxes, and enterprise agreements. Fingerprint includes Android calls up to 500,000 per month on its public pricing page. Verify current pricing with each vendor before you buy."
           />
           <div className="mt-6 space-y-4">
             <Callout tone="yellow" title="About the 25x claim">
@@ -380,7 +513,7 @@ export default function FingerprintJsAlternativePage() {
           <CompareTable
             headers={[
               'Capability',
-              'Fingerprint (public info, Nov 2026)',
+              'Fingerprint (public info, Dec 2026)',
               'Evenstamp',
             ]}
             rows={[
@@ -415,6 +548,11 @@ export default function FingerprintJsAlternativePage() {
                 'Self-hosted option keeps data in your environment',
               ],
               [
+                'Data retention',
+                '7 days on Free, 30 days on Pro Plus, 90 days on Enterprise (public pricing page)',
+                'Sessions retained 90 days by default; configurable 7 to 365 days; self-hosted data stays in your database',
+              ],
+              [
                 'Open-source library',
                 'Yes, FingerprintJS',
                 'No, commercial SDK',
@@ -435,7 +573,7 @@ export default function FingerprintJsAlternativePage() {
                 '$0.80 per 10,000 on Starter; $0.50 on Growth; $0.30 on Scale Cloud',
               ],
             ]}
-            caption="Product claims are the vendors' own. This table reflects public pages on December 13, 2026. Limits, tiers, and packaging change; confirm details with each vendor."
+            caption="Product claims are the vendors' own. This table reflects public pages on December 20, 2026. Limits, tiers, and packaging change; confirm details with each vendor."
           />
         </SeoSection>
 
@@ -598,7 +736,7 @@ export default function FingerprintJsAlternativePage() {
           id="sources"
           eyebrow="// Sources"
           title="Where these numbers come from"
-          intro="Vendor pricing and packaging change. These are the public pages behind the comparison, checked on December 13, 2026."
+          intro="Vendor pricing and packaging change. These are the public pages behind the comparison, checked on December 20, 2026."
         >
           <SourceList items={SOURCES} />
         </SeoSection>

@@ -136,7 +136,21 @@ const ABUSE_PATTERNS: Array<{
       <>
         Welcome codes, referral bonuses, and free trials get redeemed by the same
         person across multiple accounts. The promotion budget pays for the same
-        device again and again.
+        device again and again. See{' '}
+        <a
+          href="/promo-abuse"
+          className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+        >
+          promo abuse prevention
+        </a>{' '}
+        and the{' '}
+        <a
+          href="/free-trial-abuse"
+          className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+        >
+          free trial abuse playbook
+        </a>
+        .
       </>
     ),
   },
@@ -167,7 +181,7 @@ export default function EcommerceFraudDetectionPage() {
       'How device identity complements payment fraud tools to catch repeat accounts, promo abuse, and reseller bots in e-commerce.',
     url: canonicalUrl,
     datePublished: '2026-11-22',
-    dateModified: '2026-12-13',
+    dateModified: '2026-12-20',
     author: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     about: [
@@ -221,7 +235,7 @@ export default function EcommerceFraudDetectionPage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-12-13 · Complements payment fraud and business rules
+              Last updated 2026-12-20 · Complements payment fraud and business rules
             </p>
           </div>
           <div className="mt-8">
@@ -390,7 +404,14 @@ export default function EcommerceFraudDetectionPage() {
               >
                 multi-accounting detection
               </a>{' '}
-              covers the version where one operator runs many accounts.
+              covers the version where one operator runs many accounts, and{' '}
+              <a
+                href="/promo-abuse"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                promo abuse prevention
+              </a>{' '}
+              covers welcome codes, referrals, and discount abuse.
             </p>
           </div>
         </SeoSection>
@@ -475,7 +496,14 @@ export default function EcommerceFraudDetectionPage() {
               >
                 device identity guide
               </a>{' '}
-              covers the signal model in more detail.
+              covers the signal model in more detail, and the{' '}
+              <a
+                href="/device-fingerprinting"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                device fingerprinting guide
+              </a>{' '}
+              covers the technology end to end.
             </p>
           </div>
           <div className="mt-6">
