@@ -397,21 +397,28 @@ export default function EcommerceFraudDetectionPage() {
               >
                 free trial abuse playbook
               </a>{' '}
-              shows the reset loop in detail, and{' '}
+              shows the reset loop in detail.{' '}
               <a
                 href="/multi-accounting"
                 className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
               >
                 multi-accounting detection
               </a>{' '}
-              covers the version where one operator runs many accounts, and{' '}
+              covers the version where one operator runs many accounts,{' '}
               <a
                 href="/promo-abuse"
                 className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
               >
                 promo abuse prevention
               </a>{' '}
-              covers welcome codes, referrals, and discount abuse.
+              covers welcome codes and referrals, and{' '}
+              <a
+                href="/return-fraud"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                return fraud
+              </a>{' '}
+              covers wardrobing and refund abuse.
             </p>
           </div>
         </SeoSection>

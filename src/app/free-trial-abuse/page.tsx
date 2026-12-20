@@ -675,7 +675,7 @@ export default function FreeTrialAbusePage() {
               >
                 FingerprintJS comparison
               </a>{' '}
-              shows that math at four volumes.
+              shows that math at six volumes.
             </p>
           </div>
         </SeoSection>
