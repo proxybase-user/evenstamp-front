@@ -85,6 +85,11 @@ const FAQ_ITEMS = [
       'Partly. Agents that drive a real browser produce a real device and can look legitimate. Evenstamp can flag automation and behavioral tells, but agent traffic often needs its own allow, verify, or block policy. The AI agent detection guide covers that case.',
   },
   {
+    question: 'How do I choose bot detection software?',
+    answer:
+      'Match the approach to the traffic you lose. Edge bot management suits request floods, behavioral checks suit scripted interaction, and device identity suits the same machine returning under new accounts. Test candidates against traffic you already know is bad before you commit.',
+  },
+  {
     question: 'How do I test bot detection on my traffic?',
     answer:
       'Start with the Sandbox tier, which includes 1,000 identifications per month. Run the SDK in shadow mode on one workflow, compare the verdicts against your existing rule outcomes, then set thresholds.',
@@ -192,7 +197,7 @@ export default function BotDetectionPage() {
       'How device identity, hardware probes, behavior, and wire telemetry combine to detect scrapers, scalpers, credential stuffers, and AI agents.',
     url: canonicalUrl,
     datePublished: '2026-11-29',
-    dateModified: '2026-12-20',
+    dateModified: '2026-12-27',
     author: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     about: [
@@ -251,7 +256,7 @@ export default function BotDetectionPage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-12-20 · Complements WAF, CAPTCHA, and rate limits
+              Last updated 2026-12-27 · Complements WAF, CAPTCHA, and rate limits
             </p>
           </div>
           <div className="mt-8">
@@ -409,6 +414,64 @@ export default function BotDetectionPage() {
             ]}
             caption="Evenstamp is not a WAF or a CDN. It feeds the identity signal into the systems that already make access and fulfillment decisions."
           />
+        </SeoSection>
+
+        <SeoSection
+          id="software"
+          eyebrow="// Software approaches"
+          title="Bot detection software compared by approach."
+          intro="Most lists of best bot detection software rank vendors by category. The more useful question is which detection approach fits the traffic you are losing. Most production stacks combine two or more."
+        >
+          <CompareTable
+            headers={[
+              'Approach',
+              'How it decides',
+              'Catches',
+              'Leaves to another layer',
+            ]}
+            rows={[
+              [
+                'Edge bot management and WAF (Cloudflare, Akamai, DataDome, HUMAN)',
+                'Request reputation, edge heuristics, rate limits, and challenges before the request reaches your app',
+                'Volumetric attacks, known-bad IPs, and automated request patterns',
+                'The same real browser coming back under new accounts, IPs, and cookies',
+              ],
+              [
+                'CAPTCHA and challenge widgets (hCaptcha, reCAPTCHA)',
+                'Challenges a session that looks uncertain',
+                'Basic automation and low-effort abuse',
+                'The link between a challenged session and the device behind it',
+              ],
+              [
+                'Behavioral analytics',
+                'Pointer paths, keystroke cadence, scroll, and interaction timing',
+                'Scripted interaction and some browser automation',
+                'The machine itself once the bot drives a real browser',
+              ],
+              [
+                'Device identity (Evenstamp, Fingerprint)',
+                'Hardware, network, and behavior signals resolve a DeviceID across sessions and browsers',
+                'Repeat machines behind new accounts, proxies, and cookie clears',
+                'DDoS protection, verified-crawler policy, and edge network controls',
+              ],
+              [
+                'Log and rate analysis',
+                'Historical patterns in request logs and account activity',
+                'Bursts and slow abuse after the fact',
+                'Slow abuse that stays under thresholds and changes identity between sessions',
+              ],
+            ]}
+            caption="Categories overlap and vendors bundle several approaches. The table describes what each approach is built to see. Test candidates against traffic you already know is bad."
+          />
+          <div className="mt-6">
+            <Callout tone="green" title="Direct answer">
+              Bot detection software works by inspecting the request (edge
+              and rate rules), the browser (behavior and automation checks),
+              or the device behind it (device identity). Choose the layer
+              that sees the abuse you actually lose, then feed its verdict
+              into one policy.
+            </Callout>
+          </div>
         </SeoSection>
 
         <SeoSection

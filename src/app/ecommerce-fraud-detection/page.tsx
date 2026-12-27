@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     'promo abuse prevention',
     'reseller bot detection',
     'policy abuse',
+    'first-party fraud',
   ],
   alternates: { canonical: canonicalUrl },
   openGraph: {
@@ -181,7 +182,7 @@ export default function EcommerceFraudDetectionPage() {
       'How device identity complements payment fraud tools to catch repeat accounts, promo abuse, and reseller bots in e-commerce.',
     url: canonicalUrl,
     datePublished: '2026-11-22',
-    dateModified: '2026-12-20',
+    dateModified: '2026-12-27',
     author: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Evenstamp', url: siteUrl },
     about: [
@@ -235,7 +236,7 @@ export default function EcommerceFraudDetectionPage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-12-20 · Complements payment fraud and business rules
+              Last updated 2026-12-27 · Complements payment fraud and business rules
             </p>
           </div>
           <div className="mt-8">
@@ -418,7 +419,14 @@ export default function EcommerceFraudDetectionPage() {
               >
                 return fraud
               </a>{' '}
-              covers wardrobing and refund abuse.
+              covers wardrobing and refund abuse. The{' '}
+              <a
+                href="/first-party-fraud"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                first-party fraud
+              </a>{' '}
+              guide covers the wider family these playbooks belong to.
             </p>
           </div>
         </SeoSection>

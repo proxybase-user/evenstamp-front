@@ -43,6 +43,7 @@ export default function SiteFooter() {
               { label: 'Free Trial Abuse', href: '/free-trial-abuse' },
               { label: 'Promo Abuse Prevention', href: '/promo-abuse' },
               { label: 'Return Fraud Prevention', href: '/return-fraud' },
+              { label: 'First-Party Fraud', href: '/first-party-fraud' },
               { label: 'Unmask Stealth VPNs', href: '/#architecture' },
               { label: 'Bot Biometrics', href: '/#architecture' },
               { label: 'Device Identity', href: '/device-identity' },

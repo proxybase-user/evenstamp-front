@@ -22,7 +22,7 @@ import {
 
 const siteUrl = getBaseUrl();
 const canonicalUrl = `${siteUrl}/multi-accounting`;
-const LAST_UPDATED = '2026-12-20';
+const LAST_UPDATED = '2026-12-27';
 
 export const metadata: Metadata = {
   title: 'Account Farming and Multi-Accounting Detection',
@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     'multi-accounting',
     'multi-account fraud',
     'multi account abuse',
+    'multi-accounting detection',
     'multi-accounting prevention',
     'duplicate account detection',
     'fake account detection',
@@ -96,6 +97,21 @@ const FAQ_ITEMS = [
     answer:
       'The public SDK is web-focused. Native mobile clients would need the HTTP API, and the device signals available on iOS and Android differ from the browser.',
   },
+  {
+    question: 'How does multi-accounting detection work?',
+    answer:
+      'Multi-accounting detection links each new account to a DeviceID and checks which accounts already share that machine. Behavior, network, and runtime signals add context, and clusters route to review or step-up instead of an automatic ban.',
+  },
+  {
+    question: 'How do you prevent multi-accounting?',
+    answer:
+      'Key caps and promotional credits to the DeviceID so a new account on a known machine inherits the history. Then apply the smallest action per device cluster: monitor, step up verification, limit bonuses and referrals, review, and block repeat high-risk machines last.',
+  },
+  {
+    question: 'What is duplicate account detection?',
+    answer:
+      'Duplicate account detection looks for accounts that belong to the same person. Matching on email, phone, or payment data catches some. A DeviceID link catches the duplicates that changed every contact detail on a new account.',
+  },
 ];
 
 const SOURCES = [
@@ -103,6 +119,11 @@ const SOURCES = [
     label: 'Evenstamp: device identity guide',
     href: `${siteUrl}/device-identity`,
     note: 'How cross-browser DeviceID is resolved and where it stops short',
+  },
+  {
+    label: 'Evenstamp: first-party fraud',
+    href: `${siteUrl}/first-party-fraud`,
+    note: 'The wider family: abuse by real customers across accounts and claims',
   },
   {
     label: 'Evenstamp: bot detection',
@@ -228,7 +249,7 @@ export default function MultiAccountingPage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-12-20 · Product limits checked against the
+              Last updated 2026-12-27 · Product limits checked against the
               pricing page
             </p>
           </div>
@@ -504,6 +525,54 @@ export default function MultiAccountingPage() {
         </SeoSection>
 
         <SeoSection
+          id="detection"
+          eyebrow="// Detection"
+          title="Multi-accounting detection: how duplicate accounts get linked."
+          intro="Multi-accounting detection starts from one question: does this new account belong to a machine you have seen before? Account farming detection, duplicate account checks, and referral-ring reviews are the same link seen from different angles."
+        >
+          <CompareTable
+            headers={['Detection layer', 'What it compares', 'What it catches']}
+            rows={[
+              [
+                'Device identity',
+                'The DeviceID of the new account against every account already linked to that machine',
+                'Account farming and duplicate account detection across emails, names, and browsers',
+              ],
+              [
+                'Behavioral patterns',
+                'Signup cadence, pointer and keystroke timing, and shared form patterns',
+                'Scripted account creation, and operators who fill forms the same way',
+              ],
+              [
+                'Network and edge',
+                'IP, ASN, proxy labels, and TCP/TLS timing against earlier abuse clusters',
+                'Residential proxy rotation and the VM infrastructure behind a farm',
+              ],
+              [
+                'Runtime integrity',
+                'Automation flags, patched browser APIs, and anti-detect inconsistencies',
+                'Profile factories and automation tooling run at volume',
+              ],
+              [
+                'Graph review',
+                'Clusters of accounts that share devices, payment instruments, or claim patterns',
+                'Referral rings and stored-credit harvesting that look like separate customers',
+              ],
+            ]}
+            caption="A single match is a reason to look. A cluster with shared devices, timing, and value flows is a reason to act."
+          />
+          <div className="mt-6">
+            <Callout tone="green" title="Direct answer">
+              Multi-accounting detection links each new account to a
+              DeviceID and checks which accounts already share that
+              machine. Duplicate account detection can start from an email,
+              phone, or payment match, but the device link is what survives
+              a new address, a new name, and a new browser profile.
+            </Callout>
+          </div>
+        </SeoSection>
+
+        <SeoSection
           id="kyc"
           eyebrow="// KYC boundary"
           title="KYC verifies a person; device identity links machines."
@@ -547,7 +616,7 @@ export default function MultiAccountingPage() {
         <SeoSection
           id="enforcement"
           eyebrow="// Enforcement"
-          title="Choose the smallest action that stops the portfolio."
+          title="Multi-accounting prevention: the smallest action that stops the portfolio."
           intro="Blocking every shared device is expensive and wrong. The ladder below keeps genuine multi-account users (and households) moving while making farming unprofitable."
         >
           <CompareTable
@@ -683,7 +752,7 @@ export default function MultiAccountingPage() {
                 'Regulated fintech, crypto, and iGaming',
               ],
             ]}
-            caption="Source: Evenstamp pricing page, checked 2026-12-06. Overage is $0.80 per 10,000 checks on Starter, $0.50 on Growth, and $0.30 on Scale Cloud. Paid plans include a 14-day free trial."
+            caption="Source: Evenstamp pricing page, checked 2026-12-27. Overage is $0.80 per 10,000 checks on Starter, $0.50 on Growth, and $0.30 on Scale Cloud. Paid plans include a 14-day free trial."
           />
           <div className="mt-6">
             <p className="max-w-3xl text-sm leading-relaxed text-ink-body">
@@ -713,7 +782,7 @@ export default function MultiAccountingPage() {
           id="sources"
           eyebrow="// Sources"
           title="Where these claims come from"
-          intro="Product limits and prices were checked against Evenstamp pages on December 6, 2026. External links describe anti-detect browser capabilities."
+          intro="Product limits and prices were checked against Evenstamp pages on December 27, 2026. External links describe anti-detect browser capabilities."
         >
           <SourceList items={SOURCES} />
         </SeoSection>

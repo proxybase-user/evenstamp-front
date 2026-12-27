@@ -116,6 +116,13 @@ export default function TechniquesSection() {
         >
           Free trial abuse playbook &rarr;
         </a>
+        <a
+          href="/first-party-fraud"
+          className="button-secondary !text-xs !py-2"
+          data-umami-event="techniques-first-party-fraud-click"
+        >
+          First-party fraud guide &rarr;
+        </a>
       </div>
     </SectionFrame>
   );

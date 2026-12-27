@@ -22,7 +22,7 @@ import {
 
 const siteUrl = getBaseUrl();
 const canonicalUrl = `${siteUrl}/return-fraud`;
-const LAST_UPDATED = '2026-12-20';
+const LAST_UPDATED = '2026-12-27';
 
 export const metadata: Metadata = {
   title: 'Return Fraud Prevention: How to Detect & Stop Return Abuse (2026)',
@@ -40,6 +40,9 @@ export const metadata: Metadata = {
     'return policy abuse',
     'serial returner',
     'return fraud detection',
+    'return fraud software',
+    'serial number return fraud',
+    'imei return fraud',
     'ecommerce return fraud',
     'retail return fraud',
   ],
@@ -101,6 +104,21 @@ const FAQ_ITEMS = [
       'Device-level signals that survive a new account: hardware and graphics fingerprints, compute timing, network and edge telemetry, behavior on the returns form, and the identity graph that links sessions across accounts and browsers.',
   },
   {
+    question: 'How do you detect return fraud?',
+    answer:
+      'Compare each return and refund claim with the history of the account and the device behind it, and inspect high-value returns before the refund releases. Per-account return rates catch a repeat returner on one account. Device history catches the same person on a new one.',
+  },
+  {
+    question: 'What is serial number return fraud?',
+    answer:
+      'Serial number return fraud is sending back a different, older, or used unit in place of the one that shipped. Matching the serial number or IMEI scanned at fulfillment against the unit received catches the swap before the refund is released.',
+  },
+  {
+    question: 'What software catches return fraud?',
+    answer:
+      'Returns platforms track return rates, labels, and inspections per account. Device identity adds the cross-account link: Evenstamp returns a DeviceID, a risk score, and per-rule findings that your returns platform or rules engine can use to hold a refund or route a claim to review.',
+  },
+  {
     question: 'What does Evenstamp cost?',
     answer:
       'Sandbox is free and capped at 1,000 identifications per month. Paid plans include a 14-day free trial: Starter is $29 per month for 50,000 checks, Growth is $79 for 250,000, and Scale / Sovereign is $199 for 1,000,000 checks or unlimited self-hosted.',
@@ -108,6 +126,11 @@ const FAQ_ITEMS = [
 ];
 
 const SOURCES = [
+  {
+    label: 'Evenstamp: first-party fraud',
+    href: `${siteUrl}/first-party-fraud`,
+    note: 'The wider family: account opening fraud, friendly fraud, and policy abuse by real customers',
+  },
   {
     label: 'Evenstamp: ecommerce fraud detection',
     href: `${siteUrl}/ecommerce-fraud-detection`,
@@ -232,7 +255,7 @@ export default function ReturnFraudPage() {
               </a>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-              Last updated 2026-12-20 · Product limits checked against the
+              Last updated 2026-12-27 · Product limits checked against the
               pricing page
             </p>
           </div>
@@ -343,7 +366,58 @@ export default function ReturnFraudPage() {
               Empty boxes and wardrobing are order-level problems, and
               inspection and return history are the right tools. Account
               cycling and refund claims across new accounts are identity
-              problems. They need a link between the accounts.
+              problems. They need a link between the accounts. Return fraud
+              is one form of{' '}
+              <a
+                href="/first-party-fraud"
+                className="text-ink underline decoration-hairline underline-offset-2 transition hover:decoration-accent-green"
+              >
+                first-party fraud
+              </a>
+              , the wider family of abuse by real customers.
+            </Callout>
+          </div>
+        </SeoSection>
+
+        <SeoSection
+          id="detection"
+          eyebrow="// Detection"
+          title="How to detect return fraud."
+          intro="Return fraud detection compares each claim with the history of the account and the device behind it. Order checks catch what is in the parcel; pattern checks catch who keeps filing."
+        >
+          <CompareTable
+            headers={['Detection layer', 'What it checks', 'What it catches']}
+            rows={[
+              [
+                'Return-pattern analytics',
+                'Return and refund rates by account, address, payment method, and SKU',
+                'Serial returners on one account, and oddities like repeated high-value returns',
+              ],
+              [
+                'Receiving and inspection',
+                'Weight, seals, serial numbers, tags, and a functional test before the refund releases',
+                'Empty boxes, swapped items, and used goods returned as new',
+              ],
+              [
+                'Device identity',
+                'Whether the DeviceID has returns or claims on other accounts',
+                'Account cycling and repeat claims that start clean on a new account',
+              ],
+              [
+                'Behavior and automation',
+                'Claim-form cadence, pointer paths, and burst timing',
+                'Scripted claims and bulk return forms',
+              ],
+            ]}
+            caption="No single layer is proof. A claim that trips one layer goes to review or step-up. A claim that trips several is worth holding."
+          />
+          <div className="mt-6">
+            <Callout tone="green" title="Direct answer">
+              To detect return fraud, compare each return and refund claim
+              with the history of the account and the device behind it, and
+              inspect high-value returns before releasing the refund.
+              Per-account return rates catch a repeat returner on one
+              account. Device history catches the same person on a new one.
             </Callout>
           </div>
         </SeoSection>
@@ -458,6 +532,53 @@ export default function ReturnFraudPage() {
               </a>{' '}
               fingerprinting guides go deeper on two of the layers.
             </p>
+          </div>
+        </SeoSection>
+
+        <SeoSection
+          id="electronics"
+          eyebrow="// Electronics and device returns"
+          title="Serial numbers, IMEI, and inspection for electronics returns."
+          intro="Electronics carry their own identifiers. Matching the serial number or IMEI on the shipped unit with the one that comes back catches swaps and empty boxes before the refund leaves. Device identity covers the other half: who keeps sending them."
+        >
+          <CompareTable
+            headers={['Check', 'What to compare', 'What it catches']}
+            rows={[
+              [
+                'Serial number and IMEI',
+                'The serial number or IMEI scanned at fulfillment against the returned unit',
+                'Swapped, older, or different-model units returned in the original box',
+              ],
+              [
+                'Weight and seals',
+                'Shipped weight and tamper seals against the parcel received',
+                'Empty boxes and partial returns',
+              ],
+              [
+                'Setup and activation state',
+                'Activation lock, setup state, and storage reported on the returned device',
+                'Used devices returned as new, and locked units that cannot be resold',
+              ],
+              [
+                'Functional test',
+                'Power-on, ports, battery health, and a short diagnostic on high-value returns',
+                'Working items claimed as defective, and damage done after delivery',
+              ],
+              [
+                'Return history by device',
+                'Prior returns and claims tied to the same DeviceID across accounts',
+                'Account cycling, repeat claimants, and defective-return rings',
+              ],
+            ]}
+            caption="Serial checks happen at receiving. Device history happens at the return request. Run both before a refund is released."
+          />
+          <div className="mt-6">
+            <Callout tone="yellow" title="Serial numbers catch the parcel; device history catches the person">
+              A serial number proves the returned unit is the one you
+              shipped. It does not stop the same person from filing under a
+              second account next week. Link the claim to a DeviceID to see
+              both.
+            </Callout>
           </div>
         </SeoSection>
 
@@ -735,7 +856,7 @@ export default function ReturnFraudPage() {
                 'Regulated and high-volume teams',
               ],
             ]}
-            caption="Source: Evenstamp pricing page, checked 2026-12-20. Overage is $0.80 per 10,000 checks on Starter, $0.50 on Growth, and $0.30 on Scale Cloud. Paid plans include a 14-day free trial."
+            caption="Source: Evenstamp pricing page, checked 2026-12-27. Overage is $0.80 per 10,000 checks on Starter, $0.50 on Growth, and $0.30 on Scale Cloud. Paid plans include a 14-day free trial."
           />
           <div className="mt-6">
             <p className="max-w-3xl text-sm leading-relaxed text-ink-body">
@@ -766,7 +887,7 @@ export default function ReturnFraudPage() {
           id="sources"
           eyebrow="// Sources"
           title="Where these claims come from"
-          intro="Product limits and prices were checked against Evenstamp pages on December 20, 2026. The guides linked here cover the related abuse loops."
+          intro="Product limits and prices were checked against Evenstamp pages on December 27, 2026. The guides linked here cover the related abuse loops."
         >
           <SourceList items={SOURCES} />
         </SeoSection>
